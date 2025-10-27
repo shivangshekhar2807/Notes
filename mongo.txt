@@ -1,0 +1,454 @@
+
+MongoDB is an open-source, NoSQL database that stores data in a flexible, JSON-like format called BSON (Binary JSON).
+Instead of using tables and rows like traditional SQL databases, MongoDB uses collections and documents to store data in Unstructured and semi-structured format, making it highly scalable, fast, and schema-flexible.
+
+MongoDB is a NoSQL, document-based database that lets you store and retrieve data using JSON-like documents — providing speed, flexibility, and scalability for modern applications.
+
+🧩 Key Characteristics:
+
+.NoSQL → Non-relational, document-oriented database
+.Schema-less → Each document can have different fields and structures
+.Documents → Data is stored as key-value pairs in JSON-like objects
+.Collections → Groups of related documents (similar to tables in SQL)
+.Scalable → Supports horizontal scaling via sharding
+.High Performance → Efficient for large datasets and high-traffic apps
+.Flexible → Ideal for applications that evolve quickly (like startups or APIs)
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+🗄️ Difference Between SQL and MongoDB (NoSQL)
+
+Feature	                         SQL Databases	                                                 MongoDB (NoSQL)
+
+
+Type	                   Relational Database	                                       Non-relational (Document-oriented) Database
+
+Data Storage	           Uses structured tables with rows and columns	               Uses collections of JSON-likdocuments (BSON)
+
+Schema	                   Fixed schema — all rows follow the same structure	       Flexible schema — documents can have different 
+                                                                                        fields.
+
+Relationships	           Supports joins between multiple tables	                    Uses embedding or referencing instead of joins
+
+Scalability	               Vertically scalable (add more power to one server)	        Horizontally scalable (add more servers 
+                                                                                        easily)
+
+Best For	             Applications with well-defined schemas and consistent data	   Applications with dynamic or evolving data 
+                                                                                         models.
+
+Examples of Use Cases	 E-commerce platforms, Banking systems, HR management tools	    Social media platforms, CMS, Real-time 
+                                                                                         analytics, Gaming apps.
+
+Examples	            MySQL, PostgreSQL, Oracle, MS SQL Server                        MongoDB, CouchDB, Cassandra, Firebase
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Database(trade_hun)---->collections(user,product,chat)----->documents(per object in each collection)
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+🧩 JSON vs BSON in MongoDB----->
+
+Feature	JSON                         (JavaScript Object Notation)	                                 BSON (Binary JSON)
+Definition	              A lightweight text-based format for storing and exchanging data.	       A binary representation of JSON
+                                                                                                        used internally by MongoDB.
+
+Data Type Support	     Supports basic data types like string, number, boolean, array, and object.   Supports all JSON types plus 
+                                                                                                      additional types like Date, ObjectId, Binary, Decimal128, etc.
+
+Format	                      Text-based and human-readable.	                                   Binary-encoded (machine-readable, 
+                                                                                                     faster to parse).
+
+Speed & Efficiency	     Slower for large datasets because it's text-based.	                      Faster read/write operations due to 
+                                                                                                      binary format.
+
+Storage Size	       Takes more space for large or complex data.	                                More compact — reduces storage 
+                                                                                                     requirements.
+                                                                                                          
+Usage in MongoDB	   Developers use JSON-like syntax to define documents.                    MongoDB stores data internally in BSON 
+                                                                                                format for performance and efficiency.
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+# You won't see a database listed in the output of the show dbs command until that database contains at least one collection with data in it.
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Inserting Documents in MongoDB--->
+
+• db. <collection-name>.insertOne({
+field1: value1, field2: value2,
+...
+});
+
+
+• db. <collection-name>.insertMany([
+{field1: value1, field2: value2, ... "}, {field1: value1, field2: value2, ... 3},])
+// ..
+
+
+
+When to use Quotes and when not to?
+
+• Special Characters
+If a field name contains special characters or spaces, or starts with a numeric digit, using quotes is necessary.
+
+• Reserved Words
+If a field name is a reserved keyword in MongoDB, use quotec distinguish it from the reserved keyword.
+
+
+
+
+Ordered and Unordered Inserts
+
+When executing bulk write operations, "ordered" and "unordered" determine the batch behavior.
+
+
+• Ordered Inserts
+Default behavior is ordered, where MongoDB stops on the first error. db. <collection-name>.insertMany([ doc1, doc2, ... ]); 
+
+.Which means that if we are inserting multiple document in one go then mongoDb will stop inserting at the first error creating document and rest of the documents after that will also not be inserted.
+
+
+• Unordered Inserts
+When executing bulk write operations with unordered flag, MongoDB processing after encountering an error. Which means in this case it will keep inserting the documents after wrong document by ingnoring it.
+
+db. <collection-name>.insertMany([ doc1, doc2, ... ], { ordered: false });
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Read operations in MongoDB--->
+
+Finding Documents in MongoDB
+
+• find()
+db.collection_name.find({ key: value })
+
+• findOne()
+db.collection_name.findOne({ key: value })
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Importing JSON in MongoDB----->
+• mongoimport jsonfile.json -d database_name -c collection_name (if document not inside array)
+
+• mongoimport products.json -d shop -c products (for example)
+
+• mongoimport products.json -d shop -c products -jsonArray  (if array of objects)
+
+• Here, --jsonArray accepts the import of data expressed with multiple Mon-documents within a single JSON array.
+
+• Limited to imports of 16 MB or smaller.
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Comparision Operators----->
+
+. $eq : db.collectionName.find({'fieldname': {Soperator: value } })
+        db.products.find({ 'price': { Seq: 699 } });
+
+. $in : db.category.find(f price: { Sin: [249, 129, 39] })
+
+
+
+⚙️ MongoDB Comparison Operators
+
+Operator	                                        Definition	                                     Example
+$eq	                         Matches values that are equal to a specified value.	 { age: { $eq: 25 } } → Finds all documents where 
+                                                                                      age is equal to 25.
+
+
+$gt                     	Matches values that are greater than a specified value.	  { price: { $gt: 100 } } → Finds documents where 
+                                                                                       price is greater than 100.
+
+
+$gte	               Matches values that are greater than or equal to a specified value.       { marks: { $gte: 80 } }Find 
+                                                                                                   documents where marks are 80 or higher.
+
+
+$lt	                       Matches values that are less than a specified value.	       { age: { $lt: 18 } } → Finds all documents 
+                                                                                        where age is less than 18.
+
+
+$lte	              Matches values that are less than or equal to a specified value.	 { salary: { $lte: 50000 } } → Finds all 
+                                                                                         documents where salary is 50,000 or less.
+
+
+$in.                    	Matches any of the values specified in an array.	      { city: { $in: ["Delhi", "Mumbai"] } } → Finds 
+                                                                                        documents where city is either Delhi or Mumbai.
+
+
+$nin	                 Matches values that are not in the specified array.	   { category: { $nin: ["Electronics", "Fashion"] } } 
+                                                                                     → Finds documents where category is neither Electronics nor Fashion.
+
+
+$ne.               matches all documents where the value of a field is not         { field: { $ne: value } } Returns all documents 
+                   equal to the specified value.                                    where the field value does not match the given 
+                                                                                    value (and also includes documents where that field is missing).
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+Introduction to Cursors------>
+
+Cursors in MongoDB are used to efficiently retrieve large result sets from queries, providing control over the data retrieval process.
+
+⸻
+
+Automatic Batching
+	•	MongoDB retrieves query results in batches using cursors.
+	•	A cursor acts as a pointer to the result set on the server.
+	•	Cursors are used to iterate through query results.
+	•	MongoDB retrieves query results in batches rather than all at once.
+	•	The default batch size is usually 101 documents.
+	•	This mechanism improves memory efficiency and performance during data retrieval.
+
+1. count()
+
+Returns the number of documents that match a query.
+
+db.products.find({ price: { $gt: 250 } }).count();
+
+
+2. limit()
+
+Limits the number of documents returned by a query.
+
+db.products.find({ price: { $gt: 250 } }).limit(5);
+
+
+3. skip()
+
+Skips the specified number of documents in the result set.
+
+db.products.find({ price: { $gt: 250 } }).limit(5).skip(2);
+
+
+4. sort()
+
+Sorts the documents in ascending (1) or descending (-1) order based on a specified field.
+
+db.products.find({ price: { $gt: 250 } }).sort({ price: 1 });
+
+• db.products.find({ price: { $gt: 1250} Y'.limit(3).sort({ price: 1 })});
+• (1) for ascending and (-1) for descending
+
+
+
+⚙️ Performance Implications
+	•	The skip() method can be inefficient for large offsets, as MongoDB must scan and discard skipped documents.
+	•	Using sort() on large result sets may impact performance, especially if the sorting field is not indexed.
+
+⚠️ Use with Caution
+	•	Be cautious when using limit() and skip() on large collections; they can increase query execution time.
+	•	Always consider using indexes to optimize query performance and reduce the impact of sorting and skipping.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Logical Operators----->
+
+🔹 1. $and
+
+Definition: The $and operator joins query clauses with a logical AND, returning documents that satisfy all the specified conditions.
+//* In MongoDB, when you provide multiple fields within a single query document, MongoDB treats them as an implicit AND operation.
+
+  db.products.find({
+  $and: [
+    { price: { $gt: 500 } },
+    { category: "electronics" }
+  ]
+}).        Find products that cost more than 500 and belong to the “electronics” category:
+
+
+🔹 2. $or
+
+Definition: The $or operator joins query clauses with a logical OR, returning documents that satisfy at least one of the given conditions.
+
+   db.products.find({
+  $or: [
+    { category: "clothing" },
+    { price: { $lt: 100 } }
+  ]
+})       Find products that are either in the “clothing” category or priced below 100:
+
+
+🔹 3. $not
+
+Definition: The $not operator inverts the effect of a query expression — it returns documents that do not match the condition.
+
+db.products.find({
+  price: { $not: { $gt: 500 } }
+}). 
+Find products not priced greater than 500:(This means products priced ≤ 500 or documents without a price field.)
+
+
+🔹 4. $nor
+
+Definition: The $nor operator joins query clauses with a logical NOR, returning documents that fail all the given conditions.
+
+db.products.find({
+  $nor: [
+    { category: "toys" },
+    { price: { $lt: 100 } }
+  ]
+}). 
+   Find products that are not in the “toys” category and not cheaper than 100:(This returns products that are not toys and price ≥ 100.)
+
+
+
+   Feature.                         $not                                                              $nor
+
+  Purpose.        Inverts the result of a single condition on a single field      Inverts the result of multiple conditions across 
+                                                                                  multiple fields
+
+  Scope              Works within a field query (e.g., price).                    Works on the whole query object (like combining 
+                                                                                  multiple field checks)
+
+ Syntax level               Used inside a field                                    Used at the top level of the query
+
+ Returns          Documents where the field does not match the condition             Documents that fail all conditions in the array
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+Complex Expressions---->(It becomes usefull when we want to perform query in the same Document).
+• The $expr operator allows using aggregation expressions within a query.
+
+• Useful when you need to compare fields from the same document in a more complex manner.
+
+• Syntax
+• { Sexpr: {operator: [field, value] }}
+
+• Example
+• db.products.find({ $expr: { $gt: ['$price', 1340] } h});
+
+Q-Find sales where (quantity * price) is greater than targetPrice.
+sales. find({ $expr: {$gt: [{$multiply: ['$quantity', '$price']}, '$targetPrice' ] } })
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Elements Operator---->
+
+
+1. $exists
+
+Definition: Checks whether a field exists or not in a document (true = present, false = missing).
+• { field: { Sexists: <boolean>} }
+{ age: { $exists: true } }  // Finds documents that have the "age" field
+
+
+2. $type
+
+Definition: Checks the BSON data type of a field (like string, number, array, etc.).
+• {field: { $type: "<bson-data-type>" } }
+{ age: { $type: "int" } }  // Finds documents where "age" is an integer
+
+
+3. $size
+
+Definition: Matches documents where an array field has a specific number of elements.
+• {field: { Ssize: <array-length> } }
+{ tags: { $size: 3 } }  // Finds documents where "tags" array has exactly 3 elements
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+Projection------>
+
+• db.collection.find(f, { field1: 1, field2: 1 })
+• To include specific fields, use projection with a value of 1 for the fields you want.
+• To exclude fields, use projection with a value of 0 for the fields you want to exclude.
+• You cannot include and exclude fields simultaneously in the same query projection.
+
+[
+  { _id: 1, name: "Shivang", age: 22, course: "B.Tech", city: "Delhi" },
+  { _id: 2, name: "Riya", age: 21, course: "BCA", city: "Mumbai" },
+  { _id: 3, name: "Amit", age: 23, course: "MBA", city: "Pune" }
+]
+
+
+db.students.find(
+  { age: { $gt: 21 } },         // condition (filter)
+  { name: 1, age: 1, _id: 0 }   // projection
+);
+
+Then this query will return:
+[
+  { name: "Shivang", age: 22 },
+  { name: "Amit", age: 23 }
+]
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Embedded Documents---->
+
+• Query documents inside embedded documents using dot notation.
+• db.collection.find({ "parent.child": value })
+
+
+In MongoDB, embedded documents (also called subdocuments) are documents stored inside another document. They help organize related data together in one record. You can query fields inside these embedded documents using dot notation (.).
+
+[
+  {
+    name: "Shivang",
+    age: 22,
+    address: { city: "Delhi", pincode: 110001 }
+  },
+  {
+    name: "Riya",
+    age: 21,
+    address: { city: "Mumbai", pincode: 400001 }
+  },
+  {
+    name: "Amit",
+    age: 23,
+    address: { city: "Delhi", pincode: 110002 }
+  }
+]
+
+db.students.find(
+  { "address.city": "Delhi" },{ name: 1, "address.city": 1, _id: 0 }
+);
+
+[
+  { name: "Shivang", address: { city: "Delhi" } },
+  { name: "Amit", address: { city: "Delhi" } }
+]

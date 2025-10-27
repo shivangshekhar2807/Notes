@@ -1,0 +1,691 @@
+
+Execution Context--->
+
+.When a piece of code is run then first the Global Execution context is created.
+. first phase is the memory allocation phase where variable gets undefined.
+. second phase is the code Execution phase where variables gets there real values and functions are invoked.
+. When function is invoked again the the 1st and 2nd phase starts inside a new Execution context.
+. Everything happens inside a call Stack .
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+Hoisting----->
+
+. Hoisting is a phenomena in JS whwere we access variables and function before we have initialized it.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+Window & Global Space--->
+
+.Anything that is not inside a fuction is a global space.
+.And this Global Space has a Window object.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Scope & Lexical Environment----->
+
+.Whenever a Execution Context is created ,a Lexical Environment is also created.
+.Lexical Environment holds the local memory along with the Lexical Environment of its Parents.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Let ,Const & Temporal Dead zone----->
+
+.Let and const gives error on being hoisted as (connot acces the variable before initializing anything to the variable).
+.Until the let and const variable are not initialized they are not in the global memory ,rather they are in a temporal dead zone.
+.The time between a variable is hoisted(declared) and get initialized some value is a Temporal Dead zone.
+.Let and Const are not stored inside a Window object(Global Object), it is Stored in a seperate memory.
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+
+Error------>
+
+.Syntax Error : A SyntaxError occurs when the JavaScript engine encounters code that violates the language grammar — meaning the code cannot even be parsed or understood before execution.
+
+console.log("Hello World"  // Missing closing parenthesis
+🔹 Why it happens: The syntax (structure) of the code is invalid.
+🔹 Fix: Correct the syntax — add the missing ):
+
+
+.Type Error : A TypeError happens when a value is not of the expected type — for example, trying to perform an invalid operation on a variable.
+
+let obj = null;
+obj.name; // ❌ TypeError: Cannot read properties of null
+🔹 Why it happens: You’re using a value in a way that its data type doesn’t support.
+🔹 Fix: Check the type before using:
+
+
+.Reference Error : A ReferenceError occurs when you try to access a variable that hasn’t been declared (or is out of scope).
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+BLock Scope & Shadowing----->
+
+. Let and Const are block scoped because they are defined in a different space and var is not because it is defined in global space (global object).
+
+        {
+            var a=10;
+            let b=10;
+            const c=10;
+        }
+
+.so if we try to access this let and const outside the curly braces then we cannot because it is defined in that scope and not in global object ,but var is in global object so we can.
+
+
+             var a=100 
+             let b=100
+             const c=100
+         {
+            var a=10;
+            let b=10;
+            const c=10;
+
+            console.log(a)-->10
+            console.log(b)-->10
+            console.log(c)-->10
+        }
+
+        console.log(a)--->10
+        console.log(b)-->100
+        console.log(c)-->100
+
+.Shadowing happens when the variable is pointing to the same memory location ,which in this case is a ,because it is in global space and every time value changes then it point to the same variable a.
+.While b & c are block scope, so each time they are declared in different Scope ,a different memory will be allocated.
+
+        
+               let a=10;
+               {
+                var a=10;              this is wrong, because we cannot shadow a let or a const using var,other than this 
+                                       we can shadow anything.
+               }
+
+.var is a function scope and let & const is a block scope.
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+
+Closure---->
+
+.When a function along with its lexical scope forms a bundle and hold it , is called Closure.
+      
+           function x(){
+            var a=7;
+            function y(){
+                console.log(a);
+            }
+            return y
+           }
+
+           var z=x();
+           z();
+
+  
+
+                             function x(){
+                                for(var i=1;i<5;i++){
+                                    function close(x){
+                                        setTimeout(function(){
+                                            console.log(x);         because var is function scoped and everytime a new copy is made
+                                        },x*1000)                   for i.
+                                    }
+                                    close(i);
+                                }
+                             }
+                             x();
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+First Class Functions----->
+
+.Function statements or function declaration:  function a(){
+
+}
+
+.Function expression : var a=function(){
+
+}
+
+.Difference between function statement and function expression is Hoisting. statement can be called before but expression cannot.
+
+. Anonymous function are those where functions are used as values: var a=function(){
+
+}
+
+.Named function expression : are those where functions are used as values but with a function name --- var a=function z(){
+                                                                                                                 z();
+}
+  we cannot call this z() from the outer scope , but we can if we are inside the function expression
+
+
+. When we can pass a function inside another function or return a function from inside another function , then it is called as first Class function.
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Callback Functions ft. Event Listners----->
+
+. The functions passed inside another function to be executed at at some are called as callback function.
+     
+     setTimeout(function()=>{
+          console.log("callback")
+     },5000)
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Event Loop---->
+
+.All those things that comes with promise goes in microtask queue
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Higher order Function---->
+
+.So the function which takes another function as a argument or return function then that function is called higher order function, also the function that is getting passed as argument is known as callback function.
+
+                        function x(){
+                            console.log("x")
+                        }
+
+                        function y(x){              here y is the higher order function and x is the callback function.
+                            x();
+                        }
+
+                        y(x)
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Callback and Inversion of control---->
+
+
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+Promises---->
+
+.promiseState:"pending","fullfilled","rejected"
+.promiseResult:undefined
+
+.promise data are immutable
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+
+Async & Await---->
+
+.async await is only used so that we can wait for a function or a peice of code untill the promise do not resolve...it does not stops the program.
+
+.await only pauses the code inside the async function where it appears.
+Everything outside that async function keeps running normally.
+
+.Async function always returns a promise, even if there is no asynchronous code and we return a normal value then it will wrap a promise around it and return.
+
+. (.then()) is used to the resolve promise and then execute the task written inside it , but that do not stops the program after that to run.
+. But await is used to stop the program untill the promise is resolved and task is done.
+
+.Fetch is a promise which return a response object which contains readableStreams
+
+
+                    Fetch().then(function(res)=>{
+                        return res.json();
+                    })
+                    .then((res)=>{
+                         console.log(res)
+                    })
+
+
+-----------------------------------------------------------------------------------------------------------------------------
+
+Promise Api------>
+
+.promise.all :  const [postsRes, usersRes, commentsRes, todosRes] = await Promise.all([
+      fetch("https://jsonplaceholder.typicode.com/posts"),
+      fetch("https://jsonplaceholder.typicode.com/users"),
+      fetch("https://jsonplaceholder.typicode.com/comments"),
+      fetch("https://jsonplaceholder.typicode.com/todos")
+    ]);
+
+.promise.allSettled :const [postsRes, usersRes, commentsRes, todosRes] = await Promise.allSettled([
+      fetch("https://jsonplaceholder.typicode.com/posts"),
+      fetch("https://jsonplaceholder.typicode.com/users"),
+      fetch("https://jsonplaceholder.typicode.com/comments"),
+      fetch("https://jsonplaceholder.typicode.com/todos")
+    ]);
+
+. promise.race :await Promise.race([
+      fetch("https://jsonplaceholder.typicode.com/posts"),
+      fetch("https://jsonplaceholder.typicode.com/users"),
+      fetch("https://jsonplaceholder.typicode.com/comments"),
+      fetch("https://jsonplaceholder.typicode.com/todos")
+    ]);
+
+.promise.any :await Promise.any([
+      fetch("https://jsonplaceholder.typicode.com/posts"),
+      fetch("https://jsonplaceholder.typicode.com/users"),
+      fetch("https://jsonplaceholder.typicode.com/comments"),
+      fetch("https://jsonplaceholder.typicode.com/todos")
+    ]);
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+This keyword------>
+
+.Every JavaScript run Environment will have different global space and the this poiting to it will be different , in chrome browser it is window, in node js it is global.
+
+."use strict": Inside function it is undefined, but it also depends on how we call the function , if it is window.x() then this =window
+
+.This substitution :if value of this is undefined or null then it takes global obj in non strict mode.
+
+                const obj={
+                    var a=10;
+                    print:function(){
+                        console.log(this).   here this refrence to the entire object
+                    }
+                }
+
+                obj.print()--->{a=10;print f}
+
+. Arrow function do not have their own this keyword, instead they will take their lexical Environment object and where they are lexically enclosed.
+
+DOM : inside dom the value of "this" is the html element
+
+
+
+
+      const Counter = {
+  count: 0,
+
+  increment: function () {
+    this.count++;
+    return this.count;
+  },
+
+  incrementWithDelay: function (i) {
+  setTimeout(function () {
+    this.count++;
+    console.log(this.count);
+  }, i);
+}
+}
+
+Then inside the callback, this is not the Counter object anymore.
+Since it’s a normal function, it doesn’t capture the outer this — instead, its this depends on how it’s called.
+
+When setTimeout calls your function, it does so as a plain function call, not as a method of Counter.
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+🔹 forEach() 
+.Purpose:
+Used to iterate over an array and perform side effects (like logging, updating variables, modifying DOM, etc.).
+It does not return anything useful.
+
+👉 forEach just executes the callback.
+👉 It always returns undefined, no matter what you return inside the callback.
+
+
+🔹 map()
+
+Purpose:
+Used to transform an array — it creates a new array with the results of applying a function to each element.
+It returns this new array.
+
+👉 map returns a new array, and the original array remains unchanged.
+
+
+
+
+🧩 The core concept
+
+In JavaScript, there are two ways to access properties of an object:
+	1.	Dot notation → obj.key
+	2.	Bracket notation → obj[key]
+
+But the key difference is:
+
+
+
+Type                         When to use
+
+Dot notation (.)             When you literally know the property name (static).
+
+Bracket notation ([])        When the property name is stored in a variable.
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+                                    NODE
+
+ File handling---->  
+
+.There is a built in fs module in node js.  
+
+.UTF-8 : The "utf-8" part here is called the encoding — it tells Node.js how to interpret the bytes in the file as text. 
+ UTF-8 (Unicode Transformation Format - 8-bit) is a character encoding standard used to represent text from almost all languages (English, Hindi, Chinese, emojis, etc.) using a universal code called Unicode.       
+
+    •	Computers store text as binary (0s and 1s).
+	•	UTF-8 tells Node.js how to convert those bytes → readable text.
+
+. Blocking operations are synchronous task and non-blocking operations are asynchronous task.
+
+. default thread pool size=4 , depending on the machine. So the server that i am buying if that machine has 8 core then it is 8 thread.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+HTTP---->
+
+. There is a built in module in node called http,
+.http.createServer() , this creates a web-server and it takes a requestListener as a callback function so that it can process the incomming requests and it has two parameters (req,res).
+.Now to run a server we need a PORT , so we will make this server listen to the PORT number for incomming request
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+URL(Uniform resource locator)--->
+
+   https://www.shivang.dev/
+
+. https: In https all the req and res will be encrypted so its secure and we use SSL certificate for that (hypertext trasfer protocol secure).
+
+.www.shivang.dev: Domain -user friendly name of IP address of my server.
+
+. /: home-page or root path 
+
+. can install node-url for better incomming req url deatils in a object.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+HTTP Methods----->
+
+.GET:
+
+.POST: When you to send and mutate some data in server
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+REST/RESTFULL Api----->
+
+.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Middleware---->
+
+.Middleware : A middleware in Express.js is a function that has access to the request object (req), the response object (res), and the next middleware function (next) in the application’s request-response cycle.
+It can execute code, make changes to the request or response, end the response, or pass control to the next middleware.
+
+⚙️ Types of Middleware
+.Application-level middleware → defined using app.use() or app.METHOD()
+.Router-level middleware → defined on specific routers using router.use()
+.Built-in middleware → e.g. express.json(), express.urlencoded(), express.static()
+.Third-party middleware → e.g. morgan, cors, helmet
+.Error-handling middleware → has four parameters: (err, req, res, next)
+
+
+.urlEncoded data(form data) : app.use(express.urlencoded({extended:false}))
+
+.JSON data : app.use(express.json());
+
+.Cookies : app.use(cookieParser());
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+HTTP Headers in API----->
+
+.HTTP Headers are an important part of the API request and response as they represent the meta-data associated with the API request  and response.(client can send Headers in request and server can also send headers to client in response)
+
+.Headers carry information for The request and Response Body.
+
+.For good practice add 'X' to a custom headers ("X-MyName","Shivang")
+
+.The middlwares like express.json() or express.urlencoded() check the header for content-type and then parse according to it.
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+HTTP codes------>
+
+HTTP response status codes indicate whether a specific HTTP request has been successfully completed. Responses are grouped in five classes:
+
+1. Informational responses (100 - 199)
+2. Successful resporses ( 200 - 299 )
+3. Redirection messages (300 - 399)
+4. Client error responses (400 - 499)
+5. Server error responses (500 - 599)
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Authentication---->
+
+.Authentication Patterns
+
+               Statefull                                                   Stateless
+  Which maintains state or data or server side                        Which has no state
+
+
+🧠 Stateful Authentication
+
+Definition:
+In stateful authentication, the server keeps a record (state) of every logged-in user — usually by storing their session data in memory or a database.
+
+When a user logs in:
+
+.The server creates a session (a small record with user info).
+.The server gives the user a session ID (usually stored in a cookie).
+.On each request, the session ID is sent back, and the server looks it up to verify the user.
+
+
+⚙️ Stateless Authentication
+
+Definition:
+In stateless authentication, the server does not store any user session.
+Instead, all the authentication info is stored in a token (like a JWT — JSON Web Token) that the client sends with every request.
+
+.The server verifies the token but doesn’t keep track of users internally.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Cookies---->(Only for browser)
+
+🍪 What It Means
+
+A cookie is domain-specific — meaning it can only be accessed by the domain that set it.
+If a cookie is created by example.com, then only web pages or requests from example.com can read or send that cookie.
+
+This is a security feature — it prevents other websites (like evil.com) from stealing or reading cookies that belong to example.com.
+
+
+⚙️ How It Works
+
+When a cookie is set, it includes a domain attribute.
+Example (HTTP response header):
+
+Set-Cookie: userId=12345; Domain=example.com; Path=/; HttpOnly
+
+
+Now here’s what happens:
+
+.The browser stores this cookie and associates it with example.com.
+.When you make another request to example.com, the browser automatically sends this cookie:
+.If you visit another site, like another.com, that cookie is not sent — because it doesn’t belong to that domain.
+
+
+🌐 Subdomains
+
+.If you set Domain=example.com,then all subdomains (like shop.example.com, api.example.com) can access the cookie.
+
+.But if you set Domain=shop.example.com,only that exact subdomain gets access.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Authorization Header------>
+It’s an HTTP header used to send authentication credentials to a server.
+
+Authorization: <type> <credentials>
+When using tokens (like JWTs), the type is usually Bearer, so the header looks like this:
+Authorization: Bearer <token>
+
+
+🍪 Meaning of “Bearer”
+
+.The word Bearer literally means “the one who holds the token.”
+.So, whoever “bears” (has) the token is considered authenticated.
+.The server trusts that the client sending the token is the rightful user.
+
+
+⚙️ How It Works (Step-by-Step)
+
+User logs in
+→ The user sends their email/password to the server (e.g., /login route).
+→ The server verifies credentials and returns a JWT token.
+
+Client stores the token
+→ The frontend saves the token (usually in localStorage or a secure cookie).
+
+Client sends token with each request
+→ When making an API call, the frontend includes the token in the header:
+
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+Server verifies the token
+→ The server checks if the token is valid, not expired, and correctly signed.
+→ If valid → grants access.
+→ If invalid/expired → returns “401 Unauthorized.”
+
+
+// Middleware to verify Bearer token
+function authMiddleware(req, res, next) {
+  const authHeader = req.headers.authorization;   // "Bearer <token>"
+  const token = authHeader && authHeader.split(' ')[1];
+
+  if (!token) return res.status(401).json({ message: "No token provided" });
+
+  jwt.verify(token, process.env.JWT_SECRET, (err, user) => {
+    if (err) return res.status(403).json({ message: "Invalid token" });
+    req.user = user;
+    next();
+  });
+}
+
+
+
+
+Authentication is the process of verifying who a user is — for example, when someone logs in using their email and password or a token, the system checks their identity.
+Once the user is authenticated, authorization comes into play.
+
+Authorization determines what actions or resources that user is allowed to access — such as whether they can view, edit, or delete certain data.
+In short, authentication confirms identity, while authorization controls permissions.
+
+For example, when you log into an app, authentication verifies it’s really you, and authorization decides what parts of the app you can use.
+
+
+// install first: npm install express jsonwebtoken bcryptjs
+import express from "express";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcryptjs";
+
+const app = express();
+app.use(express.json());
+
+const users = [
+  { id: 1, username: "shivang", password: bcrypt.hashSync("12345", 8), role: "admin" },
+  { id: 2, username: "riya", password: bcrypt.hashSync("12345", 8), role: "user" }
+];
+
+const SECRET = "mysecretkey";
+
+// ---------------------- AUTHENTICATION ----------------------
+// Login route → verifies user and issues token
+app.post("/login", (req, res) => {
+  const { username, password } = req.body;
+  const user = users.find(u => u.username === username);
+  if (!user || !bcrypt.compareSync(password, user.password)) {
+    return res.status(401).json({ message: "Invalid credentials" });
+  }
+
+  // Generate JWT token (contains user's role)
+  const token = jwt.sign({ id: user.id, role: user.role }, SECRET, { expiresIn: "1h" });
+  res.json({ message: "Login successful", token });
+});
+
+// ---------------------- AUTHORIZATION ----------------------
+// Middleware to verify token and check permissions
+function authMiddleware(req, res, next) {
+  const authHeader = req.headers.authorization;
+  if (!authHeader) return res.status(401).json({ message: "No token provided" });
+
+  const token = authHeader.split(" ")[1];
+  try {
+    const decoded = jwt.verify(token, SECRET);
+    req.user = decoded; // attach user info to request
+    next();
+  } catch (err) {
+    res.status(403).json({ message: "Invalid token" });
+  }
+}
+
+// Role-based access control
+function isAdmin(req, res, next) {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({ message: "Access denied: Admins only" });
+  }
+  next();
+}
+
+// Protected routes
+app.get("/profile", authMiddleware, (req, res) => {
+  res.json({ message: `Welcome user ${req.user.id}`, role: req.user.role });
+});
+
+app.delete("/admin/delete-user", authMiddleware, isAdmin, (req, res) => {
+  res.json({ message: "User deleted successfully (Admin access)" });
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));

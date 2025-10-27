@@ -1,0 +1,108 @@
+## ALWAYS REMEMBER THAT EVEN THOUGH YOU HAVE A NORMAL TASK OR FUNCTION THAT IS SYNCHRONOUS INSIDE A FUNCTION , BUT IF YOU MAKE THE FUNCTION ASYNC THEN EVERY TASK BECOMES ASYNC AND THEN WE NEED TO USE AWAIT. 
+
+
+
+npm install express --save (we use --save so that it used in both dev and production)
+
+.In express setting the header in response is done by default, as it was not in node js.
+
+.What does app.listen(3000) do in Express.js?
+Creates an HTTP server using Node.js's http.createServer() behind the scenes and binds it to port 3000.
+
+.What is the correct way to handle all undefined routes in an Express application and return a 404 error page?
+app.use('*', (req, res) => { res.status(404).send('<h1>404 - Page Not Found</h1>'); }) (OLDER VERSION)
+
+app.use((req, res) => {
+  res.status(404).send("<h1>404 - Page Not Found</h1>");
+}); (NEW VERSION)
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Custom Middleware for a specific route---->
+
+app.use("/custom-middleware", (req, res, next) => {
+    console.log("custom-middleware")
+    next();
+})                                  this middleware only runs for this api route
+
+app.get("/custom-middleware", (req,res)=> {
+    res.send("custom-middlewqre")
+});
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+QUERY vs PARAMS ----->
+
+🔹 1. req.params — Route Parameters (URL Parameters)
+
+👉 Definition:
+	•	req.params is used to capture values that are part of the URL path.
+	•	These parameters are defined in the route pattern using a colon (:).
+	•	They are mandatory for that route to match.
+Use req.params when you need to identify a specific resource:
+
+
+🔹 2. req.query — Query String Parameters
+
+👉 Definition:
+	•	req.query captures key-value pairs that appear after the ? in the URL.
+	•	These are optional parameters used for filtering, searching, sorting, or pagination.
+	•	They are not part of the route path.
+Use req.query when you want to filter or modify results:
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Controllers----->
+
+.In Express.js, controllers are JavaScript functions (or modules) that contain the logic for handling specific routes — basically, they define what should happen when a particular API endpoint is hit.
+
+They help separate your application logic (controllers) from your route definitions, making your code more modular, readable, and maintainable.
+
+
+💡 Benefits of Using Controllers
+
+Benefit                                                           Explanation
+1. Separation of Concerns                             Keeps route definitions clean and moves logic into separate files.
+
+2. Reusability                                        You can reuse controller functions across multiple routes or modules.
+
+3. Maintainability                                    Easier to update, debug, or test the code since logic is modular.
+
+4. Scalability                                    Makes your app ready for large projects with many routes and complex business logic.
+
+5. Cleaner Codebase.                             Routes only define what endpoint exists, while controllers define how it behaves.
+
+
+
+
+Sending HTML(GET)---->
+
+.What method is used to serve an HTML file in response to a GET request in Express.js?
+res.sendFile()
+
+//router
+const express = require("express");
+const productRouter = express.Router();
+const product=require("../controllers/products")
+
+productRouter.get("/products", product.productController)
+module.exports = productRouter;
+
+
+//controller
+const path=require("path")
+const productController = (req, res) => {
+  res.sendFile(path.join(__dirname,"..","views","product.html"))
+};
+
+module.exports={productController}
+
+//product.html
+<html></html>

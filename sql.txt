@@ -1,0 +1,338 @@
+What is a table in Sql----->
+
+.In MySQL, a table is a structured collection of related data stored in rows and columns within a database.
+
+ Columns:Structure/Schema(design)
+ Rows :Indivisual Data
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+ Creating tables---->
+
+ -- Step 1: Select the database
+USE db_name;
+
+-- Step 2: Create a new table
+CREATE TABLE table_name (                                        CREATE TABLE student (
+  column_name1 DATATYPE CONSTRAINT,                                id INT PRIMARY KEY,
+  column_name2 DATATYPE CONSTRAINT,                                name VARCHAR(50),
+  column_name3 DATATYPE CONSTRAINT                                  age INT NOT NULL
+);                                                               );
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Inserting in table--->
+INSERT INTO student VALUES(1,"shivang",26);
+INSERT INTO student VALUES(2,"shekhar",30);
+
+INSERT INTO student VALUES(1,"shivang",26),(2,"shekhar",30),(3,"ss",30);
+
+
+
+
+## In MySQL, both CHAR and VARCHAR(variable character) are used to store text data, but they work a little differently.
+
+CHAR is used to store text of a fixed length. This means that if you create a column as CHAR(10), it will always store 10 characters. If the word you enter is shorter, MySQL adds extra spaces to make it 10 characters long.
+
+VARCHAR is used to store text of a variable length. This means it only uses as much space as needed for the actual text you enter — no extra spaces are added.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Update Syntax:---->
+
+UPDATE Tablename SET columnName= value WHERE columnName = value;
+
+.The employee with id = 104 has received a salary raise and a promotion. You need to:
+
+1.Update the employee's salary to 75000.
+2.Update the employee's department to 'Senior Finance'.
+
+
+update employees set  salary=75000,department="Senior Finance" where id=104;
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Delete Syntax:--->
+
+DELETE FROM TableName WHERE columnName <,=,› value;
+
+
+The employee with id = 102 has left the company and needs to be removed from the employees table.
+DELETE FROM employees WHERE id=102;
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Displaying the tables-->
+Select & View ALL columns
+
+SELECT * FROM student; (here * means "all"....so it means that ...SELECT ALL FROM student table)
+
+
+SELECT column1,column2 .... FROM students; (here if we want to view specific columns from the table)
+
+SELECT Distinct column1 FROM student; (if we do not want the duplicate value for any column);
+
+
+
+What is the WHERE Clause?---->
+• The WHERE clause in SQL is used to filter data based on specific conditions.
+• It helps retrieve only the relevant data from a database table.
+• Think of it as Mrs. Harper narrowing down her search to find the perfect books in her vast collection.
+
+Syntax
+SELECT column1, column2, ... FROM <table_name> WHERE <column3="value" / column3>"value">;
+
+
+Operators
+
+SELECT * FROM student WHERE marks > 80 AND city = "Mumbai";  (AND)
+SELECT * FROM student WHERE marks > 90 OR city = "Mumbai".   (OR)
+SELECT * FROM student WHERE marks BETWEEN 80 AND 90;         (BETWEEN)
+SELECT * FROM student WHERE city IN ("Delhi", "Mumbai");     (IN) (matches any value in the list)
+SELECT * FROM student WHERE city NOT IN ("Delhi", "Mumbai"). (NOT IN)
+
+
+Language=english › Yearrublished=1900 › genre=not Fiction
+Select * from Books where Language='English' AND YearPublished<1900 AND NOT genre='Fiction'
+
+
+SELECT * FROM Products WHERE 
+  (category = 'Electronics' AND price > 10000)
+  OR
+  (category = 'Appliances' AND in_stock = 'Yes');
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Limit Clause---->
+
+.Sets an upper limit on number of (tuples)rows to be returned
+SELECT * FROM student LIMIT 3;    (ONLY SENDS 3 ROWS DATA, IT IS SIMILAR TO LIMIT IN MongoDB FOR pagination)
+
+SELECT col1, col2 FROM table_ name LIMIT number;
+
+
+Order By Clause----->
+.To sort in ascending (ASC) or descending order (DESC)
+SELECT * FROM student ORDER BY city ASC;
+
+SELECT col1, col2 FROM table_ name ORDER BY col_ name(s) ASC;
+
+--------------------------------------------------------------------------------------------------------------
+
+Types of SQL Commands
+
+DDL (Data Definition Language) : create, alter, rename, truncate & drop (Used to define or modify the structure of a database, such as creating, altering, renaming, truncating, or dropping tables.)
+
+DQL (Data Query Language) : select(Used to retrieve and view data from the database using the SELECT command.)
+
+DML (Data Manipulation Language) :, insert, update & delete(Used to insert, update, or delete data stored in database tables.)
+
+DCL (Data Control Language) : grant & revoke permission to users(Used to control user access and permissions in the database using GRANT and REVOKE.)
+
+TCL (Transaction Control Language) : start transaction, commit, rollback €(Used to manage database transactions with commands like START TRANSACTION, COMMIT, and ROLLBACK.)
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Database related Queries---->
+
+.CREATE DATABASE db_ name;
+
+.CREATE DATABASE IF NOT EXISTS db_name;
+CREATE DATABASE IF NOT EXISTS college;
+
+.DROP DATABASE db_ name;
+
+.DROP DATABASE IF EXISTS db_ name;
+
+.SHOW DATABASES;
+
+.SHOW TABLES;
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Keys------>
+
+Primary Key (PK) → Unique, Not Null
+
+.A column (or set of columns) in a table that uniquely identifies each row (a unique ID).
+.There can be only 1 primary key per table.
+.Must be NOT NULL.
+
+Foreign Key (FK)
+.A column (or set of columns) in a table that refers to the primary key of another table.
+.There can be multiple foreign keys in a table.
+.Can have duplicate and NULL values.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Constraints----->
+
+SQL constraints are used to specify rules for data in a table.
+
+.NOT NULL:   columns cannot have a null value.        (coll int NOT NULL)
+
+.UNIQUE:     all values in column are different.     ( col2 int UNIQUE)
+
+.PRIMARY KEY: makes a column unique & not null but used only for one
+
+.CHECK:      it can limit the values allowed in a column
+
+   
+    
+CREATE TABLE temp1 (
+id INT, 
+name VARCHAR (50),      
+age INT, 
+city VARCHAR(20),
+PRIMARY KEY (id, name)      (Combination of attribute can also be primary key)
+CONSTRAINT age_check CHECK (age >= 18 AND city="Delhi")
+)
+
+
+Foreign Key:
+A Foreign Key in SQL is a column (or set of columns) used to establish a link between two tables. It ensures referential integrity — meaning, the value in the foreign key column of one table must match an existing primary key value in another table.
+It prevents actions that would break this relationship, like deleting a record that is still referenced in another table.
+
+Q-Why is it important to maintain valid relationships using FOREIGN KEY constraints?
+A-It ensures data integrity and consistency across related tables.
+
+Let’s say you have two tables — one for customers and one for orders.
+CREATE TABLE customer (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+Now create another table that stores customer orders:
+CREATE TABLE orders (
+  order_id INT PRIMARY KEY,
+  order_date DATE,
+  cust_id INT,
+  FOREIGN KEY (cust_id) REFERENCES customer(id)
+);
+
+✅ Explanation:
+
+.cust_id in the orders table is a foreign key that references the id in the customer table.
+.This means you can’t insert an order for a customer who doesn’t exist in the customer table.
+.You also can’t delete a customer record if there are related orders — unless you first delete or update those orders.
+
+🧠 In short:
+
+.A foreign key is strict and automatic — the database won’t let you break the link.
+.A MongoDB ref is flexible but manual — you can store a reference, but it’s up to you to ensure the linked document exists.
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Aggregate Functions----->
+
+.Aggregare functions perform a calculation on a set of values, and return a single value.
+.Aggregate functions in SQL are used to perform calculations on a group of rows and return a single summarized value. They are often used with the GROUP BY clause to summarize data.
+
+
+🧮 1. COUNT()
+
+Definition: Returns the number of rows that match a specified condition.
+Example: SELECT COUNT(*) AS total_employees FROM employees;
+👉 Counts how many employees exist in the table.
+
+
+🔝 2. MAX()
+
+Definition: Returns the highest value in a column.
+Example: SELECT MAX(salary) AS highest_salary FROM employees;
+👉 Finds the maximum salary among all employees.
+
+
+🔻 3. MIN()
+
+Definition: Returns the lowest value in a column.
+Example: SELECT MIN(age) AS youngest_employee FROM employees;
+👉 Finds the youngest employee’s age.
+
+
+➕ 4. SUM()
+
+Definition: Returns the total sum of a numeric column.
+Example:SELECT SUM(salary) AS total_payroll FROM employees;
+👉 Calculates the total of all employee salaries.
+
+
+⚖️ 5. AVG()
+
+Definition: Returns the average value of a numeric column.
+Example: SELECT AVG(salary) AS average_salary FROM employees;
+👉 Finds the average salary of all employees.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+Group By Clause---->(Watch again 1:32-1:37)
+
+.Groups rows that have the same values into summary rows.
+.It collects data from multiple records and groups the result by one or more column.
+
+*Generally we use group by with some aggregation function.
+
+Count number of students in each city
+SELECT city, count (name)
+FROM student
+GROUP BY city;
+
+..................pending
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Having Clause---->
+
+.Similar to Where i.e. applies some condition on rows.
+.Used when we want to apply any condition after grouping.
+
+Count number of students in each city where max marks cross 90.
+
+SELECT count (name), city
+FROM student
+GROUP BY city
+HAVING max (marks) > 90;
+
+
+.........................pending
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+General Order---->
+
+SELECT column(s)
+FROM table_name
+HERE condition
+GROUP BY column(s)
+HAVING condition
+ORDER BY column(s) ASC;
+
+.........................pending
+
+
