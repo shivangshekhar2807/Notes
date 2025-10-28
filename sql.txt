@@ -42,6 +42,45 @@ VARCHAR is used to store text of a variable length. This means it only uses as m
 
 --------------------------------------------------------------------------------------------------------------
 
+
+TRUNCATE TABLE----->
+
+.The TRUNCATE command is used to delete all rows from a table at once, while keeping the table structure (columns, schema) intact. It’s faster than DELETE because it doesn’t log each row deletion individually.
+
+TRUNCATE TABLE students;
+👉 This removes all data from the students table but keeps the table ready for future inserts.
+
+
+
+DROP TABLE---->
+
+.The DROP command in SQL is used to permanently delete a table from the database, including all its data, structure, and associated constraints. Once dropped, the table cannot be recovered unless it’s recreated.
+
+DROP TABLE students;
+👉 This command completely removes the students table and all its records from the database.
+
+
+
+⚖️ Difference Between DROP and TRUNCATE
+
+| Feature             | TRUNCATE                                          | DROP                                             |
+| ------------------- | ------------------------------------------------- | ------------------------------------------------ |
+| **Purpose**         | Deletes all records but keeps the table structure | Deletes the entire table including its structure |
+| **Schema**          | Remains intact                                    | Completely removed                               |
+| **Rollback (Undo)** | Cannot be rolled back (in most DBs)               | Cannot be rolled back                            |
+| **Speed**           | Faster (no row-by-row deletion)                   | Fastest (removes table directly)                 |
+| **Example**         | `TRUNCATE TABLE students;`                        | `DROP TABLE students;`                           |
+
+
+🧠 In short:
+
+.Use TRUNCATE when you want to empty a table but reuse it later.
+.Use DROP when you want to permanently remove the table from the database.
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
 Update Syntax:---->
 
 UPDATE Tablename SET columnName= value WHERE columnName = value;
@@ -69,6 +108,51 @@ DELETE FROM employees WHERE id=102;
 
 --------------------------------------------------------------------------------------------------------------
 
+
+
+Table Related Queries------>
+
+These queries are used to modify the structure (schema) of an existing table — such as adding, removing, or renaming columns or the table itself — without affecting the stored data.
+
+🧩 1. ADD COLUMN
+
+Definition: Adds a new column to an existing table.
+Example:  ALTER TABLE students ADD COLUMN email VARCHAR(100);
+
+🗑️ 2. DROP COLUMN
+
+Definition: Deletes an existing column from a table.
+Example: ALTER TABLE students DROP COLUMN age;
+
+
+🔄 3. RENAME TABLE
+
+Definition: Changes the name of an existing table.
+Example: ALTER TABLE students RENAME TO student_info;
+
+
+✏️ 1. CHANGE COLUMN
+
+Definition: Renames an existing column and can also change its data type or constraint.
+Example: ALTER TABLE students CHANGE COLUMN fullname name VARCHAR(50) NOT NULL;
+
+👉 This renames the column fullname to name and sets its datatype to VARCHAR(50) with a NOT NULL constraint.
+
+
+🔧 2. MODIFY COLUMN
+
+Definition: Changes only the datatype or constraint of an existing column without renaming it.
+Example:ALTER TABLE students MODIFY COLUMN age INT NOT NULL;
+
+
+👉 This modifies the column age to ensure it cannot have NULL values.
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
 Displaying the tables-->
 Select & View ALL columns
 
@@ -88,6 +172,65 @@ What is the WHERE Clause?---->
 
 Syntax
 SELECT column1, column2, ... FROM <table_name> WHERE <column3="value" / column3>"value">;
+
+Q-Write a query to find the name of the employee with the lowest salary.
+A- SELECT Name FROM Employees WHERE Salary = (SELECT MIN(Salary) FROM Employees);
+
+
+LIKE Clause ---->
+The LIKE clause in SQL is used to search for a specific pattern in a column’s value.
+It is often used with wildcards:
+
+% represents any sequence of characters (including none).
+_ represents a single character.
+
+SELECT *  FROM Books  WHERE Title LIKE '%JavaScript%';
+
+✅ Explanation:
+
+.Title LIKE '%JavaScript%' → finds all rows where the word "JavaScript" appears anywhere in the book title.
+.% before and after JavaScript means it can have any text before or after the word.
+
+🧠 In short:
+LIKE helps perform pattern-based searches, useful when you don’t know the exact value but know part of it.
+
+
+
+
+IN Clause---->
+The IN clause in SQL is used to match a column’s value against multiple possible values in a list.
+It works like using multiple OR conditions but makes the query shorter and easier to read.
+
+SELECT * FROM Employees WHERE Department IN ('HR', 'Engineering', 'Marketing');
+
+✅ Explanation:
+
+.The query retrieves all employees who work in either the HR, Engineering, or Marketing department.
+.It’s the same as writing:
+
+🧠 In short:
+The IN clause is used when you want to filter rows that match any value in a specific list — making queries cleaner and more efficient.
+
+
+
+BETWEEN Clause---->
+The BETWEEN clause in SQL is used to filter records within a specific range of values.
+It can be applied to numbers, text, or dates, and it includes both boundary values (value1 and value2).
+
+🧩 Syntax:
+SELECT column1, column2 FROM table_name WHERE column1 BETWEEN value1 AND value2;
+
+🧠 Example:
+SELECT Name, Salary FROM Employees WHERE Salary BETWEEN 40000 AND 60000;
+
+✅ Explanation:
+.This query retrieves all employees whose salaries are between 40,000 and 60,000, including both 40,000 and 60,000.
+
+🧩 In short:
+BETWEEN helps select data that lies within a range, making it perfect for salary bands, date ranges, or numeric limits.
+
+
+
 
 
 Operators
@@ -118,6 +261,26 @@ SELECT * FROM student LIMIT 3;    (ONLY SENDS 3 ROWS DATA, IT IS SIMILAR TO LIMI
 
 SELECT col1, col2 FROM table_ name LIMIT number;
 
+OFFSET Clause ----->
+
+The OFFSET clause is used to skip a specified number of rows before starting to return rows.
+It is often used with LIMIT to fetch records from a particular position.
+
+SELECT * FROM student LIMIT 3 OFFSET 2;
+
+
+
+| **SQL (MySQL)** | **MongoDB** | **Meaning / Function**                                                 |
+| --------------- | ----------- | ---------------------------------------------------------------------- |
+| `LIMIT n`       | `.limit(n)` | Restricts the number of documents (rows) returned.                     |
+| `OFFSET n`      | `.skip(n)`  | Skips a specified number of documents (rows) before returning results. |
+
+SELECT * FROM students LIMIT 5 OFFSET 10;  ---- MySql
+db.students.find().skip(10).limit(5);      ---- MongoDB
+
+
+
+--------------------------------------------------------------------------------------------------------------
 
 Order By Clause----->
 .To sort in ascending (ASC) or descending order (DESC)
@@ -175,6 +338,23 @@ Foreign Key (FK)
 .A column (or set of columns) in a table that refers to the primary key of another table.
 .There can be multiple foreign keys in a table.
 .Can have duplicate and NULL values.
+
+
+Cascading for FK (This is basically a way to auto update and delete the FK if the primary key chnages in parent table). 
+
+On DELETE Cascade
+.When we create a foreign key using this option, it deletes the referencing rows in the child table when the referenced row is deleted in the parent table which has a primary key.
+
+On Update Cascade
+.When we create a foreign key using UPDATE CASCADE the referencing rows are updated in the child table when the referenced row is updated in the parent table which has a primary key.
+
+CREATE TABLE student ( 
+id INT PRIMARY KEY,
+courselD INT,
+FOREIGN KEY(courseID) REFERENCES course(id)
+ON DELETE CASCADE 
+ON UPDATE CASCADE
+);
 
 
 --------------------------------------------------------------------------------------------------------------
@@ -245,6 +425,8 @@ Aggregate Functions----->
 .Aggregare functions perform a calculation on a set of values, and return a single value.
 .Aggregate functions in SQL are used to perform calculations on a group of rows and return a single summarized value. They are often used with the GROUP BY clause to summarize data.
 
+## Alias Name is something that we want to rename our result into.
+
 
 🧮 1. COUNT()
 
@@ -287,17 +469,47 @@ Example: SELECT AVG(salary) AS average_salary FROM employees;
 
 Group By Clause---->(Watch again 1:32-1:37)
 
+.The GROUP BY clause in SQL is used to arrange identical data into groups. It collects data from multiple rows and groups the result set based on one or more columns.
+.It is most commonly used with aggregate functions like COUNT(), SUM(), AVG(), MAX(), and MIN() to perform calculations for each group.
+
 .Groups rows that have the same values into summary rows.
 .It collects data from multiple records and groups the result by one or more column.
 
 *Generally we use group by with some aggregation function.
 
+## Everything that we write after select as column without aggregate function ,we need to mention that after GROUP BY ,otherwise it will throw an error.
+
+| id | name    | city   |
+| -- | ------- | ------ |
+| 1  | Shivang | Delhi  |
+| 2  | Riya    | Mumbai |
+| 3  | Aarav   | Delhi  |
+| 4  | Meera   | Pune   |
+| 5  | Aman    | Mumbai |
+
+
 Count number of students in each city
-SELECT city, count (name)
+SELECT city, COUNT(name) AS total_students
 FROM student
 GROUP BY city;
 
-..................pending
+
+| city   | total_students |
+| ------ | -------------- |
+| Delhi  | 2              |
+| Mumbai | 2              |
+| Pune   | 1              |
+
+
+🧠 Explanation:
+
+.GROUP BY city groups all students having the same city.
+.COUNT(name) counts how many students belong to each city.
+.The result shows one row per city, summarizing the count of students in each.
+
+👉 In short, GROUP BY helps you summarize data — turning detailed rows into meaningful summaries.
+
+
 
 
 
@@ -306,18 +518,50 @@ GROUP BY city;
 
 Having Clause---->
 
+The HAVING clause is used in SQL to filter records based on aggregate function results.
+Unlike the WHERE clause, which filters rows before grouping, the HAVING clause filters groups after an aggregation has been performed.
+
+
+
+.The HAVING clause in SQL is used to filter groups of records after the GROUP BY operation has been applied.
+.It works like the WHERE clause, but WHERE filters rows before grouping, while HAVING filters groups after aggregation (using functions like COUNT(), MAX(), SUM(), etc.).
+
 .Similar to Where i.e. applies some condition on rows.
 .Used when we want to apply any condition after grouping.
 
 Count number of students in each city where max marks cross 90.
 
-SELECT count (name), city
+| id | name  | city   | marks |
+| -- | ----- | ------ | ----- |
+| 1  | Riya  | Delhi  | 95    |
+| 2  | Aarav | Delhi  | 80    |
+| 3  | Meera | Mumbai | 92    |
+| 4  | Aman  | Pune   | 85    |
+| 5  | Siya  | Mumbai | 89    |
+
+
+SELECT city, COUNT(name) AS total_students
 FROM student
 GROUP BY city
-HAVING max (marks) > 90;
+HAVING MAX(marks) > 90;
 
 
-.........................pending
+| city   | total_students |
+| ------ | -------------- |
+| Delhi  | 2              |
+| Mumbai | 2              |
+
+
+
+🧠 Explanation:
+
+.GROUP BY city groups all students based on their city.
+.MAX(marks) finds the highest mark in each city group.
+.HAVING MAX(marks) > 90 filters only those city groups where the top mark is greater than 90.
+
+👉 In short, HAVING is used to apply conditions on aggregated results, while WHERE applies conditions on individual rows before grouping.
+
+
 
 
 
@@ -326,13 +570,277 @@ HAVING max (marks) > 90;
 
 General Order---->
 
-SELECT column(s)
+SELECT column1, column2, ...
 FROM table_name
-HERE condition
+WHERE condition
 GROUP BY column(s)
 HAVING condition
-ORDER BY column(s) ASC;
+ORDER BY column(s) ASC|DESC;
 
-.........................pending
+
+
+🧠 Explanation of Each Clause:
+
+1.SELECT → Specifies the columns you want to retrieve.
+🟢 Example: SELECT name, salary
+
+2.FROM → Specifies the table to retrieve data from.
+🟢 Example: FROM employees
+
+3.WHERE → Filters rows before grouping.
+🟢 Example: WHERE department = 'IT'
+
+4.GROUP BY → Groups rows that have the same values in specified columns.
+🟢 Example: GROUP BY department
+
+5.HAVING → Applies a condition on grouped data (after aggregation).
+🟢 Example: HAVING AVG(salary) > 60000
+
+6.ORDER BY → Sorts the final result set in ascending (ASC) or descending (DESC) order.
+🟢 Example: ORDER BY name ASC
+
+
+SELECT department, AVG(salary) AS average_salary
+FROM employees
+WHERE salary > 40000
+GROUP BY department
+HAVING AVG(salary) > 60000
+ORDER BY average_salary DESC;
+
+
+Explanation:
+
+.Filters employees with salary > 40000 (WHERE)
+.Groups them by department (GROUP BY)
+.Shows only departments where average salary > 60000 (HAVING)
+.Sorts results by average salary in descending order (ORDER BY)
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+
+Definition of Joins in MySQL
+
+A JOIN in MySQL is used to combine rows from two or more tables based on a related column between them.
+It allows you to retrieve data that is spread across multiple tables using relationships (usually via primary key and foreign key).
+
+
+                                 ---------------------------------------------------
+
+Inner Join — Definition----->
+
+An INNER JOIN returns only the records that have matching values in both tables.
+If there’s no match between the two tables, that row is excluded from the result.
+
+✅ Example:Table 1: Customers
+
+| customer_id | name    |
+| ----------- | ------- |
+| 1           | Alice   |
+| 2           | Bob     |
+| 3           | Charlie |
+
+Table 2: Orders
+
+| order_id | customer_id | amount |
+| -------- | ----------- | ------ |
+| 101      | 1           | 500    |
+| 102      | 2           | 700    |
+| 103      | 4           | 300    |
+
+Query:
+
+SELECT Customers.name, Orders.amount
+FROM Customers
+INNER JOIN Orders
+ON Customers.customer_id = Orders.customer_id;
+
+Result:
+
+| name  | amount |
+| ----- | ------ |
+| Alice | 500    |
+| Bob   | 700    |
+
+
+Explanation:
+
+.The query combines both tables where the customer_id matches.
+.Only Alice and Bob have matching records in both tables.
+.Charlie is not included because he has no order, and order_id 103 is not included because customer_id = 4 doesn’t exist in the Customers table.
+
+
+                             ---------------------------------------------------
+
+
+Left Join — Definition----->
+
+A LEFT JOIN (also known as LEFT OUTER JOIN) returns all records from the left table and only the matching records from the right table.
+If no match is found in the right table, the result will still include all rows from the left table, but with NULL values for the right table’s columns.
+
+
+✅ Example:Table 1: Customers
+
+| customer_id | name    |
+| ----------- | ------- |
+| 1           | Alice   |
+| 2           | Bob     |
+| 3           | Charlie |
+
+
+Table 2: Orders
+
+| order_id | customer_id | amount |
+| -------- | ----------- | ------ |
+| 101      | 1           | 500    |
+| 102      | 2           | 700    |
+
+
+Query:
+
+SELECT Customers.name, Orders.amount
+FROM Customers
+LEFT JOIN Orders
+ON Customers.customer_id = Orders.customer_id;
+
+
+Result:
+
+| name    | amount |
+| ------- | ------ |
+| Alice   | 500    |
+| Bob     | 700    |
+| Charlie | NULL   |
+
+
+Explanation:
+
+.The LEFT JOIN takes all rows from Customers (the left table).
+.It matches rows from Orders (the right table) based on customer_id.
+.Since Charlie has no matching order, his amount value is shown as NULL — meaning no order exists for him.
+
+
+
+
+                               ---------------------------------------------------
+
+
+
+Right Join — Definition
+
+A RIGHT JOIN (also known as RIGHT OUTER JOIN) returns all records from the right table and only the matching records from the left table.
+If there’s no match in the left table, the result will still include all rows from the right table, but the columns from the left table will contain NULL values.
+
+Table 1: Customers
+
+| customer_id | name    |
+| ----------- | ------- |
+| 1           | Alice   |
+| 2           | Bob     |
+| 3           | Charlie |
+
+
+Table 2: Orders
+
+| order_id | customer_id | amount |
+| -------- | ----------- | ------ |
+| 101      | 1           | 500    |
+| 102      | 2           | 700    |
+| 103      | 4           | 300    |
+
+
+Query:
+
+SELECT Customers.name, Orders.amount
+FROM Customers
+RIGHT JOIN Orders
+ON Customers.customer_id = Orders.customer_id;
+
+
+Result:
+
+| name  | amount |
+| ----- | ------ |
+| Alice | 500    |
+| Bob   | 700    |
+| NULL  | 300    |
+
+
+
+Explanation:
+
+.The RIGHT JOIN returns all rows from the Orders table (right table).
+.It includes matching data from the Customers table (left table).
+.Since customer_id = 4 has no match in Customers, its name is shown as NULL, but the row from Orders is still included.\
+
+
+  
+                                      ---------------------------------------------------
+
+
+
+
+Full Join — Definition
+
+A FULL JOIN (also called FULL OUTER JOIN) returns all records from both tables, whether or not there is a match between them.
+If a record exists in one table but not the other, the missing side will show NULL values.
+
+🟢 MySQL does not directly support FULL JOIN, but you can simulate it using a UNION of a LEFT JOIN and a RIGHT JOIN.
+
+
+Table 1: Students
+
+| id | name    |
+| -- | ------- |
+| 1  | Alice   |
+| 2  | Bob     |
+| 3  | Charlie |
+
+
+Table 2: Courses
+
+| id | course_name |
+| -- | ----------- |
+| 2  | Math        |
+| 3  | Science     |
+| 4  | English     |
+
+
+SELECT a.id, a.name, b.course_name
+FROM Students AS a
+LEFT JOIN Courses AS b
+ON a.id = b.id
+
+UNION
+
+SELECT a.id, a.name, b.course_name
+FROM Students AS a
+RIGHT JOIN Courses AS b
+ON a.id = b.id;
+
+
+Result:
+
+| id | name    | course_name |
+| -- | ------- | ----------- |
+| 1  | Alice   | NULL        |
+| 2  | Bob     | Math        |
+| 3  | Charlie | Science     |
+| 4  | NULL    | English     |
+
+
+🧠 Explanation:
+
+.The LEFT JOIN includes all students, even those without a course (e.g., Alice).
+.The RIGHT JOIN includes all courses, even those without a student (e.g., English).
+.The UNION merges both results to give a complete view — i.e., all records from both tables, with NULL where data is missing.
+
+
+
+                                       ---------------------------------------------------
+
 
 
