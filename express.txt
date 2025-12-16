@@ -31,6 +31,18 @@ app.get("/custom-middleware", (req,res)=> {
 });
 
 
+
+Application-Level Middleware
+
+Application-level middleware in Express is middleware that is directly attached to the main application instance using app.use() or app.METHOD(). It runs for every incoming request unless a specific path is provided, making it ideal for global tasks such as logging, body parsing, authentication checks, CORS, and other features that should apply across the entire application.
+
+
+
+Router-Level Middleware
+
+Router-level middleware is middleware that is attached to an instance of express.Router() instead of the main app. It allows you to apply middleware only to specific groups of routes, keeping your code modular and organized. This is commonly used for separating user routes, admin routes, authentication checks for a specific module, and other route-specific logic.
+
+
 --------------------------------------------------------------------------------------------------------------
 
 
@@ -106,3 +118,339 @@ module.exports={productController}
 
 //product.html
 <html></html>
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+🧩 1. Definition of fs Module
+
+The fs (File System) module in Node.js allows you to interact with the file system on your computer.
+You can use it to:
+	•	Create / Write files
+	•	Read files
+	•	Update / Append data
+	•	Delete files
+	•	Work with directories (folders)
+
+const fs = require("fs");
+
+
+✍️ 2. Writing Files
+
+✅ Definition
+
+Writing means creating a new file or overwriting an existing file’s content.
+
+Node.js provides two main ways:
+	•	Synchronous (Blocking)
+	•	Asynchronous (Non-blocking)
+
+
+🕒 (a) Synchronous Write
+➡ Blocks the code execution until writing is done.
+
+fs.writeFileSync(path, data)
+
+Example:
+
+fs.writeFileSync("example.txt", "Hello from Shivang!");
+console.log("File written successfully (sync)");
+
+
+
+⚡ (b) Asynchronous Write
+➡ Does not block the code; it uses a callback.
+
+Syntax:
+fs.writeFile(path, data, callback)
+
+Example:
+fs.writeFile("exampleAsync.txt", "Async write example", (err) => {
+  if (err) console.log(err);
+  else console.log("File written successfully (async)");
+});
+
+
+
+
+📖 3. Reading Files
+
+✅ Definition
+
+Reading means fetching the contents of a file from disk into memory.
+Again, there are synchronous and asynchronous versions.
+
+
+🕒 (a) Synchronous Read
+➡ Blocks execution until the file is read completely.
+
+Syntax:
+fs.readFileSync(path, encoding)
+
+Example:
+const data = fs.readFileSync("example.txt", "utf-8");
+console.log("File data:", data);
+
+
+⚡ (b) Asynchronous Read
+➡ Reads file without blocking execution and passes data to a callback.
+
+Syntax:
+fs.readFile(path, encoding, callback)
+
+Example:
+fs.readFile("exampleAsync.txt", "utf-8", (err, data) => {
+  if (err) console.log(err);
+  else console.log("Async file data:", data);
+});
+
+
+
+🔄 4. Difference Between Synchronous and Asynchronous (fs)
+
+
+Feature                                       Synchronous (Sync)                           Asynchronous
+
+Execution                         Blocks code until operation finishes             Doesn’t block code; uses callbacks
+
+Performance                       Slower (waits for completion)                        Faster (non-blocking I/O)
+
+Use Case                          Small scripts, startup tasks                   Servers, APIs, production apps
+
+
+
+
+🧩 What is UTF-8?
+
+UTF-8 stands for “Unicode Transformation Format – 8-bit”.
+
+It is a character encoding —
+👉 a system that tells the computer how to represent characters (letters, numbers, symbols, emojis, etc.) as bytes (0s and 1s).
+
+
+🧠 In simple terms:
+
+When you save or read a text file, the computer doesn’t understand “A” or “😊” directly —
+it only understands binary (0s and 1s).
+UTF-8 defines how to convert between human-readable characters and machine-readable bytes.
+
+
+
+🌍 Why UTF-8 is Important
+	•	It can represent every character from every language (via Unicode).
+	•	It uses 1 to 4 bytes per character, so it’s memory-efficient.
+	•	It’s backward compatible with ASCII (the old English character encoding).
+	•	It supports special characters, symbols, and emojis.
+
+fs.readFileSync("file.txt", "utf-8");
+
+Here "utf-8" tells Node.js:
+“When you read the file, decode the bytes using UTF-8 so I get readable text instead of binary data.”
+
+
+
+
+
+
+
+
+
+
+Key Benefits of Stream:
+• Memory-Efficient: Process data in smaller pieces, reducing memory usage.
+• Real-Time Processing: Start working on data as soon as it arrives.
+• Scalability: Handle large-scale applications like video streaming and file uploads effectively.
+
+
+What is buffer ?
+A buffer is a temporary storage space that holds data while it's being transferred from one place to another.
+
+
+What is req.on?
+In Node.js, req.on() is a function used with request objects (like req in HTTP requests) to handle incoming data in real time. It "listens" for certain events on the request, letting you work with data as it arrives.
+
+
+Common events with req.on:
+• data: This event is fired whenever a new chunk of data is available. You can append this data to a variable or process it immediately.
+• end: This event is triggered when all data has been received and there are no more chunks to process. It indicates that the data stream is complete, allowing you to finalize any actions, such as saving the data or sending a response.
+
+
+
+
+Conclusion in Points
+1. Efficient Data Management: Streams and buffers help manage data transfers effectively in Node.js.
+2. Streams: Allow data to flow in manageable chunks, reducing memory usage and improving performance.
+3. Buffers: Serve as temporary storage, ensuring smooth data processing without overwhelming the system.
+4. req.on('data') Event: Handles incoming data chunks as they arrive, allowing for realtime processing.
+5. req.on('end') Event: Signals when all data has been received, enabling final actions like saving data and sending responses.
+6. Improved Responsiveness: Properly managing data streams enhances application responsiveness and scalability.
+7. Key Takeaway: Understanding streams and buffers is crucial for building robust and efficient Node.js applications.
+
+
+
+
+
+
+express.Router() is a built-in function in Express that creates a modular, mini Express application capable of handling routes and middleware. It allows you to organize your application into smaller route files by grouping related routes together.
+
+It behaves like a small, isolated router object where you can define middleware, route handlers, and HTTP methods, and then attach this router to the main app using app.use(). This makes code more structured, maintainable, and scalable in larger applications.
+
+
+
+
+
+
+
+
+✅ Definition of Modules in Node.js
+
+A module in Node.js is a reusable block of code whose existence does not accidentally impact other code. Each file in Node.js is treated as a separate module, and it can contain functions, variables, classes, or objects that you can export and import across your application.
+
+Modules help you:
+	•	Organize your code into smaller, manageable pieces
+	•	Avoid global namespace pollution
+	•	Reuse common functionality
+	•	Maintain cleaner and scalable project structure
+
+
+
+
+✅ Definition of Module Wrapper Function in Node.js
+
+The Module Wrapper Function is an internal function that Node.js uses to wrap every module (every .js file) before it is executed.
+This wrapper gives each module its own private scope, preventing variables from leaking into the global scope.
+
+
+
+If i have 5 middlewares , then at which level should i use the ERROR parameter to log it?
+
+Ans: In the last , because as soon as there is a error at any level of the middleware then it serches for the ERROR paramter in route handler and jumps to that level....so if there is 5 middleware and after that there is route handler and if we encounter error in second middleware then the last three mislleware is not run and the xecution directly jumps to last route handler to log the error.
+
+
+
+
+
+
+
+
+✅ What is Built-in Middleware in Express.js?
+
+Built-in middleware in Express.js refers to middleware functions that come pre-installed with Express and are readily available without needing any external package.
+
+
+Middleware                       Purpose
+
+express.json()                  Parses incoming JSON request body and makes it available in req.body.
+
+express.urlencoded()            Parses URL-encoded form data (submitted through forms).
+
+express.static()                Serves static files like HTML, CSS, images, JS from a specified folder.
+
+express.raw()                   Parses raw binary data.
+ 
+express.text()                  Parses text/plain data.
+
+
+
+✅ How to Serve Static Files in Express.js
+
+To serve static files (HTML, CSS, images, JS), Express provides the built-in middleware express.static()
+
+
+Example Folder Structure
+
+project/
+│── server.js
+└── public/
+      ├── index.html
+      ├── style.css
+      └── script.js
+
+
+Code to Serve Static Files
+
+const express = require('express');
+const app = express();
+
+// Serving static files
+app.use(express.static("public"));
+
+app.listen(3000, () => {
+  console.log("Server running on port 3000");
+});
+
+
+✔️ What this does?
+
+Any file inside the public folder becomes directly accessible in the browser.
+
+Example:
+	•	http://localhost:3000/index.html
+	•	http://localhost:3000/style.css
+	•	http://localhost:3000/script.js
+	•	http://localhost:3000/images/logo.png
+
+
+
+
+
+
+Third Partty Middleware------>
+
+✅ 1. morgan
+
+Morgan is an HTTP request logger middleware.
+It logs details about incoming requests such as method, URL, status code, and response time.
+
+Used for:
+	•	Debugging
+	•	Monitoring API calls
+
+
+✅ 2. cors
+
+CORS (Cross-Origin Resource Sharing) middleware enables or restricts access to your API from other domains.
+
+Used when:
+	•	Frontend (React/Angular) is on one domain
+	•	Backend (Express) is on another
+
+
+
+✅ 3. helmet
+
+Helmet adds security headers to protect your Express app from common web vulnerabilities like XSS, clickjacking, etc.
+
+
+✅ 4. cookie-parser
+
+Parses cookies sent by the client and makes them available in req.cookies.
+
+
+✅ 5. express-session
+
+Used to store session data on the server, such as user login information.
+
+const session = require("express-session");
+app.use(session({ secret: "mySecret" }));
+
+
+✅ 7. compression
+
+Compresses HTTP responses (gzip) to improve performance.
+
+const compression = require("compression");
+app.use(compression());
+
+
+✅ 8. rate-limit (express-rate-limit)
+
+Limits the number of requests per IP to prevent abuse or DDoS attacks.
+
+const rateLimit = require("express-rate-limit");
+app.use(rateLimit({ windowMs: 60000, max: 100 }));

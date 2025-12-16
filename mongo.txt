@@ -452,3 +452,237 @@ db.students.find(
   { name: "Shivang", address: { city: "Delhi" } },
   { name: "Amit", address: { city: "Delhi" } }
 ]
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+
+In MongoDB, projection means selecting only specific fields to return from a document — just like selecting specific columns in SQL.
+
+✅ Simple Definition
+
+Projection = Choosing which fields to include or exclude in the output.
+It allows you to control the shape of the result.
+
+
+✅ Types of Projections
+
+1. Include fields. : db.users.find({}, { name: 1, email: 1 })
+  This returns only name and email (and _id by default).
+
+2. Exclude fields : db.users.find({}, { password: 0 })
+   This returns all fields except password.
+
+3. Remove _id : db.users.find({}, { _id: 0, name: 1 })
+
+
+✅ Projection in Mongoose is done using:
+ ✔select(). : User.find({}, "name email");
+ ✔ Or second argument in .find(). :  User.find({}, { name: 1, email: 1 });
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Ordered and Unordered Insert----------->
+
+Ordered insert means MongoDB inserts documents one by one in sequence.
+If an error occurs while inserting a document, MongoDB stops and does not insert the remaining documents.
+
+Key points:
+	•	Default behavior in MongoDB
+	•	Stops on first error
+	•	Ensures insertion order
+	•	Slower if many documents fail
+
+db.users.insertMany(
+  [
+    { _id: 1, name: "A" },
+    { _id: 1, name: "B" }, // duplicate key error
+    { _id: 2, name: "C" }
+  ],
+  { ordered: true }
+);
+
+
+
+
+Unordered insert means MongoDB attempts to insert all documents independently, even if some inserts fail.
+
+Key points:
+	•	Continues inserting despite errors
+	•	Faster for bulk inserts
+	•	Does not guarantee insertion order
+	•	Returns error details after completion
+
+db.users.insertMany(
+  [
+    { _id: 1, name: "A" },
+    { _id: 1, name: "B" }, // duplicate key error
+    { _id: 2, name: "C" }
+  ],
+  { ordered: false }
+);
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Comparision Operator-------->
+
+	•	$eq → matches values equal to a specified value → db.users.find({ age: { $eq: 25 } }) | User.find({ age: { $eq: 25 } })
+
+	•	$ne → matches values not equal to a specified value → db.users.find({ age: { $ne: 25 } }) | User.find({ age: { $ne: 25 } })
+
+	•	$gt → matches values greater than a specified value → db.users.find({ age: { $gt: 25 } }) | User.find({ age: { $gt: 25 } })
+
+	•	$gte → matches values greater than or equal to a specified value → db.users.find({ age: { $gte: 25 } }) | User.find({ age: { $gte: 25 } })
+
+	•	$lt → matches values less than a specified value → db.users.find({ age: { $lt: 25 } }) | User.find({ age: { $lt: 25 } })
+
+	•	$lte → matches values less than or equal to a specified value → db.users.find({ age: { $lte: 25 } }) | User.find({ age: { $lte: 25 } })
+
+	•	$in → matches values present in a given array → db.users.find({ city: { $in: ["Delhi","Mumbai"] } }) | User.find({ city: { $in: ["Delhi","Mumbai"] } })
+
+	•	$nin → matches values not present in a given array → db.users.find({ city: { $nin: ["Delhi","Mumbai"] } }) | User.find({ city: { $nin: ["Delhi","Mumbai"] } })
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Cursor-------->
+
+A cursor is an object returned by find() that points to the result set of a query.
+It fetches documents lazily in batches, allowing efficient iteration, filtering, and transformation of large datasets without loading everything into memory.
+
+
+1️⃣ limit(n)
+
+Limits the number of documents returned by the cursor.
+Used to control result size.
+
+db.users.find().limit(5)
+
+2️⃣ skip(n)
+
+Skips the first n documents in the result set.
+Commonly used for pagination.
+
+db.users.find().skip(10)
+
+3️⃣ sort()
+
+Sorts documents based on one or more fields.
+1 for ascending, -1 for descending.
+
+db.users.find().sort({ age: -1 })
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+Logical Operator------>
+
+Matches documents that satisfy all given conditions.
+db.users.find({ $and: [{ age: { $gt: 18 } }, { city: "Delhi" }] })
+
+
+Matches documents that satisfy at least one condition.
+db.users.find({ $or: [{ city: "Delhi" }, { city: "Mumbai" }] })
+
+
+Matches documents that do not satisfy a condition.
+db.users.find({ age: { $not: { $gt: 30 } } })
+
+
+Matches documents that fail all given conditions.
+db.users.find({ $nor: [{ city: "Delhi" }, { age: { $lt: 18 } }] })
+
+
+Allows use of aggregation expressions in queries.
+db.orders.find({ $expr: { $gt: ["$paidAmount", "$discount"] } })
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Elements Operator-------->
+
+Elements operators in MongoDB are used to query documents based on the existence of fields or the data type of a field.
+They help check whether a field is present in a document or whether it matches a specific BSON type.
+
+1. $exists
+
+Definition:
+Checks whether a specified field exists (or does not exist) in a document.
+
+db.users.find({ age: { $exists: true } })
+
+
+
+2. $type
+
+Definition (1 line):
+Matches documents where the field value is of a specified BSON data type.
+
+db.users.find({ age: { $type: "int" } })
+
+
+
+
+--------------------------------------------------------------------------------------------------------------
+
+
+🚀 What is Mongoose?  (object data modeling)
+
+Mongoose is an ODM (Object Data Modeling) library for MongoDB in Node.js.
+
+It acts as a layer between your MongoDB database and your Node.js application.
+
+In simple words:
+
+👉 Mongoose helps you define schemas, structure your data, and interact with MongoDB easily.
+
+Instead of writing raw MongoDB queries, Mongoose gives you a cleaner and more organized way to perform CRUD operations.
+
+
+
+🎯 Why Use Mongoose? (Advantages)
+
+✅ 1. Schema & Structure in MongoDB
+. MongoDB is schema-less, but Mongoose allows you to define a schema for your documents:
+
+
+✅ 2. Built-in Validation
+. Mongoose provides powerful validation before saving data.
+
+
+✅ 3. Middleware (Hooks)
+
+You can run logic before or after a DB operation:
+	•	pre-save
+	•	post-save
+	•	pre-update
+	•	pre-delete, etc.
+
+UserSchema.pre("save", function(next) {
+  // hash password
+  next();
+});
+
+✅ 4. RelationShip between Collections
+. By using Mongoose we can create relations.
+
+
+✅ 5. TypeScript Support
+. Mongoose works well with TypeScript and interfaces.
+
+and many more......

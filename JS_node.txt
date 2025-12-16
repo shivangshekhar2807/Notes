@@ -156,7 +156,7 @@ First Class Functions----->
 
 .Difference between function statement and function expression is Hoisting. statement can be called before but expression cannot.
 
-. Anonymous function are those where functions are used as values: var a=function(){
+. Anonymous function are those, where functions are used as values: var a=function(){
 
 }
 
@@ -174,7 +174,7 @@ First Class Functions----->
 
 Callback Functions ft. Event Listners----->
 
-. The functions passed inside another function to be executed at at some are called as callback function.
+. The functions passed inside another function to be executed at some time are called as callback function.
      
      setTimeout(function()=>{
           console.log("callback")
@@ -255,6 +255,25 @@ Everything outside that async function keeps running normally.
 -----------------------------------------------------------------------------------------------------------------------------
 
 Promise Api------>
+
+
+✅ Promise.all
+
+Runs all promises in parallel and fails immediately if any one promise fails.
+
+✅ Promise.allSettled
+
+Runs all promises in parallel and returns results only after all promises finish, whether they succeed or fail.
+
+✅ Promise.race
+
+Returns the result of the first promise that settles (fulfilled or rejected).
+
+✅ Promise.any
+
+Returns the result of the first fulfilled promise, and ignores failures unless all promises fail.
+
+
 
 .promise.all :  const [postsRes, usersRes, commentsRes, todosRes] = await Promise.all([
       fetch("https://jsonplaceholder.typicode.com/posts"),
@@ -382,7 +401,13 @@ Bracket notation ([])        When the property name is stored in a variable.
 
 
 
-                                    NODE
+                                                     NODE
+
+
+
+In commonJS module the require statement is a Synchronous task which means each require is executed synchronously one after another , but in EJS it is Asynchronous.
+  
+--------------------------------------------------------------------------------------------------------------
 
  File handling---->  
 
@@ -689,3 +714,23 @@ app.delete("/admin/delete-user", authMiddleware, isAdmin, (req, res) => {
 });
 
 app.listen(3000, () => console.log("Server running on port 3000"));
+
+
+
+
+
+
+
+
+
+There are four things.      SSR(server side rendering) <->  CSR(Client side rendering) <-> SSG(Static site generation) <-> ISR(Incremental site generation)
+
+SSR- In this our server generates a html page and sends to the client , every time we request for a particular page or route.  CSR- In this our Client generates HTML on browser and render it .
+
+CSR- In this our Client generates HTML on browser and render it .
+
+SSG- As we know know in SSR our pages re-generates every time on the server and we get the updated code…but if we want then we can make a page static in which it only be generated once at time of Build and then serve it to the browser on each request.
+
+ISR- To solve the problem of SSG and  SSR and come as a middleman so that we can make a page static also if we want then we can update the page on a specific request to get the changes after some we can do ISR, in which we can put revalidate and some time to it…now our page will be static and will be only updated as new HTML code and serve to Client after revalidating the time.
+
+Dynamic pages run a run time while Static pages run at Build time.
