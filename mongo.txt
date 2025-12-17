@@ -640,6 +640,115 @@ db.users.find({ age: { $type: "int" } })
 
 --------------------------------------------------------------------------------------------------------------
 
+Update Operation------->
+
+$set
+
+Definition: Updates the value of specified fields without affecting other fields.
+db.users.updateOne({ name: "Shivang" }, { $set: { age: 25 } })
+
+
+$unset
+
+Definition: Removes a field completely from the document.
+db.users.updateOne({ name: "Shivang" }, { $unset: { address: "" } })
+
+
+$inc
+
+Definition: Increments or decrements a numeric field by a given value.
+db.users.updateOne({ name: "Shivang" }, { $inc: { loginCount: 1 } })
+
+
+$mul
+
+Definition: Multiplies the value of a numeric field by a specified number.
+db.products.updateOne({ name: "Laptop" }, { $mul: { price: 1.1 } })
+
+
+$rename
+
+Definition: Renames a field without changing its value.
+db.users.updateOne({ name: "Shivang" }, { $rename: { mobile: "phone" } })
+
+
+$push
+
+Definition: Adds an element to the end of an array field.
+db.users.updateOne({ name: "Shivang" }, { $push: { skills: "React" } })
+
+
+$addToSet
+
+Definition: Adds a value to an array only if it does not already exist.
+db.users.updateOne({ name: "Shivang" }, { $addToSet: { skills: "MongoDB" } })
+
+
+$pop
+
+Definition: Removes the first (-1) or last (1) element from an array.
+db.users.updateOne({ name: "Shivang" }, { $pop: { skills: 1 } })
+
+
+$pull
+
+Definition: Removes all array elements that match a specified condition
+db.users.updateOne({ name: "Shivang" }, { $pull: { skills: "HTML" } })
+
+
+$pullAll
+
+Definition: Removes multiple specified values from an array.
+db.users.updateOne({ name: "Shivang" }, { $pullAll: { skills: ["CSS", "JS"] } })
+
+
+--------------------------------------------------------------------------------------------------------------
+
+Aggregation------>
+
+Aggregation in MongoDB is a data processing framework that allows you to transform, filter, group, and analyze documents in a collection and return computed results, similar to SQL’s GROUP BY, JOIN, and aggregate functions.
+
+✅ Benefits of Aggregation
+	1.	Powerful data analysis – Perform complex calculations like sum, average, count, min, max.
+	2.	Pipeline-based processing – Data flows step-by-step through stages, making logic clear.
+	3.	Reduces application logic – Heavy computations are done at the database level.
+	4.	Supports joins – Combine data from multiple collections using $lookup.
+	5.	Optimized performance – Uses indexes efficiently and handles large datasets well.
+
+
+⚙️ How Aggregation Works (Pipeline Concept)
+
+Aggregation works using an aggregation pipeline, where:
+	•	Each stage processes the output of the previous stage
+	•	Documents pass one by one through stages
+	•	Final output is the transformed result
+
+📊 Flow:
+Collection → Stage 1 → Stage 2 → Stage 3 → Result
+
+
+{
+  _id: 1,
+  customer: "Shivang",
+  product: "Laptop",
+  amount: 70000,
+  status: "completed"
+}
+
+👉 Find total sales amount per customer (only completed orders)
+
+db.orders.aggregate([
+  { $match: { status: "completed" } },
+  {
+    $group: {
+      _id: "$customer",
+      totalAmount: { $sum: "$amount" }
+    }
+  }
+])
+
+--------------------------------------------------------------------------------------------------------------
+
 
 🚀 What is Mongoose?  (object data modeling)
 
